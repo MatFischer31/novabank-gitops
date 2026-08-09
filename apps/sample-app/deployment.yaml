@@ -5,7 +5,7 @@ metadata:
   labels:
     app: novabank-web
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: novabank-web
