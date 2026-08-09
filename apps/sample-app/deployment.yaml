@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: novabank-web
-          image: nginx:novabank-invalid-tag
+          image: nginx:1.29-alpine
           ports:
             - containerPort: 80
           resources:
