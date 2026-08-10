@@ -1,0 +1,64 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: novabank-bluegreen
+  namespace: novabank-apps
+spec:
+  replicas: 3
+  revisionHistoryLimit: 2
+
+  selector:
+    matchLabels:
+      app: novabank-bluegreen
+
+  template:
+    metadata:
+      labels:
+        app: novabank-bluegreen
+    spec:
+      containers:
+        - name: novabank-bluegreen
+          image: nginx:1.29-alpine
+          ports:
+            - containerPort: 80
+          securityContext:
+            privileged: false
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+
+  strategy:
+    blueGreen:
+      activeService: novabank-bluegreen-active
+      previewService: novabank-bluegreen-preview
+      autoPromotionEnabled: false
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: novabank-bluegreen-active
+  namespace: novabank-apps
+spec:
+  selector:
+    app: novabank-bluegreen
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: novabank-bluegreen-preview
+  namespace: novabank-apps
+spec:
+  selector:
+    app: novabank-bluegreen
+  ports:
+    - port: 80
+      targetPort: 80
