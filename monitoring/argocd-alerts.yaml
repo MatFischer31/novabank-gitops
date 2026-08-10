@@ -1,0 +1,28 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: novabank-argocd-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: novabank.argocd
+      rules:
+        - alert: NovaBankApplicationUnhealthy
+          expr: argocd_app_info{name="novabank-web",health_status!="Healthy"} == 1
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: "NovaBank application is unhealthy"
+            description: "The novabank-web Argo CD application is not Healthy."
+
+        - alert: NovaBankApplicationOutOfSync
+          expr: argocd_app_info{name="novabank-web",sync_status!="Synced"} == 1
+          for: 30s
+          labels:
+            severity: warning
+          annotations:
+            summary: "NovaBank application is out of sync"
+            description: "The novabank-web Argo CD application is not Synced with Git."
