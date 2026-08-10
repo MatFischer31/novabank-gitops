@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-resources-test
+  namespace: novabank-apps
+spec:
+  containers:
+    - name: no-resources-test
+      image: nginx:alpine
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          cpu: "200m"
+          memory: "128Mi"
